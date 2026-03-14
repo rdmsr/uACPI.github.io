@@ -1,0 +1,68 @@
+name: Build docs and deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - master
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Install libclang
+        run: sudo apt-get install -y libclang-dev
+
+      - name: Set up Rust
+        uses: moonrepo/setup-rust@v1
+        with:
+          rust-version: stable
+
+      - name: Clone duck
+        run: git clone https://github.com/rdmsr/duck.git
+
+      - name: Clone uACPI
+        run: git clone https://github.com/uACPI/uACPI.git
+
+      - name: Cache Cargo registry
+        uses: actions/cache@v3
+        with:
+          path: ~/.cargo/registry
+          key: ${{ runner.os }}-cargo-registry-${{ hashFiles('duck/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-registry-
+
+      - name: Cache Cargo build
+        uses: actions/cache@v3
+        with:
+          path: duck/target
+          key: ${{ runner.os }}-cargo-target-${{ hashFiles('duck/Cargo.toml') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-target-
+
+      - name: Build duck
+        run: |
+          cd duck
+          cargo build --release
+
+      - name: Generate documentation
+        run: duck/target/release/duck build
+
+      - name: Upload pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build-docs
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

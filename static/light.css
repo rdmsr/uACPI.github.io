@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&display=swap');
+
+:root {
+    --font-main: "Libre Baskerville", serif;
+    --font-secondary: "Libre Baskerville", serif;
+    --font-code: "Fira Code", monospace;
+    --font-scale: 1rem;
+    --width: 1000px;
+    --bg-color: white;
+    --text-color: #3E4349;
+    --heading-color: #3E4349;
+    --link-color: #004B6B;
+    --highlight-color: #E6B67330;
+    --sidebar-bg: #f8f8f8;
+}
+
+* {
+     font-variant-ligatures: none;
+}
+
+a:hover, .active {
+    color: #6D4100 !important;
+}
+
+.highlight { background: #f8f8f8; }

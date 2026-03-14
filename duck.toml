@@ -1,0 +1,17 @@
+[project]
+name = "uACPI"
+version = "X.X.X"
+
+[input]
+glob = "uACPI/include/uacpi/*.h"
+compiler_arguments = []
+
+[pages]
+index = "uACPI/README.md"
+book = "docs"
+
+[output]
+static_dir = "static"
+path = "docs-out"
+base_url = ""
+theme = "gruvbox-light"
