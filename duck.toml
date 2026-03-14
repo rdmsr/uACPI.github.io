@@ -4,7 +4,7 @@ version = "X.X.X"
 
 [input]
 glob = "uACPI/include/uacpi/*.h"
-compiler_arguments = []
+compiler_arguments = ["-IuACPI/include"]
 
 [pages]
 index = "uACPI/README.md"
